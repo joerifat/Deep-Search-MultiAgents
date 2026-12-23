@@ -1,18 +1,23 @@
 import asyncio
-from agents import Agent, Runner
-from config import model
+from researchManager import ResearchManager
 
 
 async def main():
-    agent = Agent(
-        name="Test Agent",
-        instructions="You are a helpful assistant.",
-        model=model
-    )
 
-    result = await Runner.run(agent, "Explain Agentic AI in one sentence.")
+    query = input("Enter your research topic: ")
 
-    print(result.final_output)
+    manager = ResearchManager()
+
+    report, evaluation = await manager.run(query)
+
+    print("\nTitle:", report.title)
+    print("\nSummary:", report.short_summary)
+    print("\nReport:\n", report.markdown_report)
+    print("\nQuality Score:", evaluation.score)
+    print("\nApproved:", evaluation.approved)
+
+    with open("report.md", "w", encoding="utf-8") as file:
+        file.write(report.markdown_report)
 
 
 if __name__ == "__main__":
