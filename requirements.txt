@@ -1,0 +1,8 @@
+openai-agents
+openai
+pydantic
+python-dotenv
+ddgs
+httpx
+beautifulsoup4
+gradio
